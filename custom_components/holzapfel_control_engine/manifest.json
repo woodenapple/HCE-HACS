@@ -1,0 +1,13 @@
+{
+  "domain": "holzapfel_control_engine",
+  "name": "Holzapfel Control Engine (HCE)",
+  "codeowners": ["@woodenapple"],
+  "config_flow": true,
+  "dependencies": ["light", "switch"],
+  "documentation": "https://github.com/woodenapple/HCE-HACS",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/woodenapple/HCE-HACS/issues",
+  "requirements": [],
+  "version": "0.9.1"
+}

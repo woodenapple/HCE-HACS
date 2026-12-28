@@ -1,0 +1,260 @@
+{
+  "title": "Holzapfel Control Engine (HCE)",
+  "config": {
+    "step": {
+      "user": {
+        "title": "HCE-Modul hinzufügen",
+        "menu_options": {
+          "light": "Lichtmodul"
+        },
+        "menu_option_descriptions": {
+          "light": "Präsenz-, Helligkeits- und manuelle Lichtsteuerung."
+        }
+      },
+      "reconfigure": {
+        "title": "Kanalzuordnung ändern",
+        "description": "Eingänge und physischen Lichtaktor auswählen. Der Kanal startet im Diagnosebetrieb; die Aktorübernahme bleibt aus, bis sie ausdrücklich aktiviert wird.",
+        "data": {
+          "name": "Kanalname",
+          "actuator": "Lichtaktor (Dimmer oder Ein/Aus)",
+          "presence": "Präsenzsensor",
+          "lux": "Beleuchtungsstärke (lx)",
+          "home_mode": "Hausmodus",
+          "switch_input": "Schaltereingang (Ein/Aus, optional)",
+          "person_count": "Personenzähler (optional)",
+          "automation_lock": "Automatiksperre (optional)",
+          "external_auto": "Externe Auto-Anforderung (optional)",
+          "input_type": "Eingangstyp",
+          "button_input": "Tasterereignis (event)",
+          "automation_type": "Automatikart",
+          "door": "Türkontakt (Ein = offen)"
+        },
+        "data_description": {
+          "input_type": "Nur der ausgewählte Eingangstyp wird ausgewertet.",
+          "button_input": "Im Tastermodus erforderlich; Einzel-, Doppel- und Langdruck.",
+          "automation_type": "Präsenz benötigt Präsenzsensor, Lux und Hausmodus. Für Türkontakt nur Lichtaktor, Türkontakt und optional Schalter wählen. Andere Eingänge leeren."
+        }
+      },
+      "light": {
+        "title": "Lichtmodul einrichten",
+        "description": "Eingänge und physischen Lichtaktor auswählen. Der Kanal startet im Diagnosebetrieb; die Aktorübernahme bleibt aus, bis sie ausdrücklich aktiviert wird.",
+        "data": {
+          "name": "Kanalname",
+          "actuator": "Lichtaktor (Dimmer oder Ein/Aus)",
+          "presence": "Präsenzsensor",
+          "lux": "Beleuchtungsstärke (lx)",
+          "home_mode": "Hausmodus",
+          "switch_input": "Schaltereingang (Ein/Aus, optional)",
+          "person_count": "Personenzähler (optional)",
+          "automation_lock": "Automatiksperre (optional)",
+          "external_auto": "Externe Auto-Anforderung (optional)",
+          "input_type": "Eingangstyp",
+          "button_input": "Tasterereignis (event)",
+          "automation_type": "Automatikart",
+          "door": "Türkontakt (Ein = offen)"
+        },
+        "data_description": {
+          "input_type": "Nur der ausgewählte Eingangstyp wird ausgewertet.",
+          "button_input": "Im Tastermodus erforderlich; Einzel-, Doppel- und Langdruck.",
+          "automation_type": "Präsenz benötigt Präsenzsensor, Lux und Hausmodus. Für Türkontakt nur Lichtaktor, Türkontakt und optional Schalter wählen. Andere Eingänge leeren."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Kanalnamen eingeben.",
+      "invalid_entity": "Passende vorhandene Entität auswählen.",
+      "virtual_actuator": "Ein virtuelles HCE-Licht darf kein Aktor sein.",
+      "unknown_actuator": "Der Aktortyp ist nicht erkennbar. Verfügbarkeit und Lichtfunktionen prüfen.",
+      "takeover_storage_failed": "Aktorübernahme konnte nicht gespeichert werden. Zuordnung unverändert.",
+      "channel_not_loaded": "Vor Änderung der Zuordnung den bestehenden Kanal laden.",
+      "invalid_input_type": "Schalter oder Taster auswählen.",
+      "button_input_required": "Im Tastermodus eine Ereignisentität auswählen.",
+      "door_wiring": "Automatikart prüfen. Im Türbetrieb Schaltermodus wählen und nur Türkontakt sowie optional einen separaten Schalter anschließen."
+    },
+    "abort": {
+      "already_configured": "Dieser Aktor besitzt bereits einen Lichtkanal.",
+      "reconfigure_successful": "Zuordnung aktualisiert. Aktorübernahme bleibt aus.",
+      "unsupported_module": "Dieser Modultyp wird in dieser Version nicht unterstützt."
+    }
+  },
+  "entity": {
+    "number": {
+      "lux_threshold": {
+        "name": "Luxschwelle"
+      },
+      "lux_hysteresis": {
+        "name": "Lux-Hysterese"
+      },
+      "double_window": {
+        "name": "Doppelschaltfenster"
+      },
+      "lux_window": {
+        "name": "Lux-Nachlauf-Fenster"
+      },
+      "reentry_window": {
+        "name": "Wiedereintrittsfenster"
+      },
+      "manual_timeout": {
+        "name": "Hand-Rückkehrzeit"
+      },
+      "auto_force_max": {
+        "name": "Maximale Auto-EIN-Zeit"
+      },
+      "film_pct": {
+        "name": "Helligkeit Film"
+      },
+      "essen_pct": {
+        "name": "Helligkeit Essen"
+      },
+      "manual_on_pct": {
+        "name": "Hand-Einschalthelligkeit"
+      },
+      "brightness_normal": {
+        "name": "Helligkeit Normal"
+      },
+      "brightness_ambient": {
+        "name": "Helligkeit Ambient"
+      },
+      "brightness_nacht": {
+        "name": "Helligkeit Nacht"
+      },
+      "brightness_reinigen": {
+        "name": "Helligkeit Reinigen"
+      },
+      "brightness_party": {
+        "name": "Helligkeit Party"
+      },
+      "brightness_scharf": {
+        "name": "Helligkeit Scharf"
+      },
+      "brightness_urlaub": {
+        "name": "Helligkeit Urlaub"
+      },
+      "door_timeout": {
+        "name": "Einschaltdauer Türöffnung"
+      },
+      "door_manual_timeout": {
+        "name": "Einschaltdauer manuell"
+      }
+    },
+    "select": {
+      "scene": {
+        "name": "Szene"
+      },
+      "presence_behavior": {
+        "name": "Präsenzverhalten",
+        "state": {
+          "full": "Vollautomatik",
+          "semi": "Halbautomatik",
+          "disabled": "Deaktiviert"
+        }
+      },
+      "mode": {
+        "name": "Betriebsart"
+      },
+      "gesture_single": {
+        "name": "Taster Einzeldruck"
+      },
+      "gesture_double": {
+        "name": "Taster Doppeldruck"
+      },
+      "gesture_long": {
+        "name": "Taster Langdruck"
+      }
+    },
+    "switch": {
+      "takeover": {
+        "name": "Aktorübernahme"
+      },
+      "enable": {
+        "name": "Steuerfreigabe"
+      },
+      "end_manual_on_absence": {
+        "name": "Handbetrieb bei Abwesenheit beenden"
+      },
+      "ignore_presence": {
+        "name": "Präsenz ignorieren"
+      },
+      "disable_periphery": {
+        "name": "Peripherie sperren"
+      }
+    },
+    "button": {
+      "auto_on": {
+        "name": "Auto EIN"
+      },
+      "auto_off": {
+        "name": "Auto AUS"
+      }
+    },
+    "sensor": {
+      "desired_pct": {
+        "name": "Sollhelligkeit"
+      },
+      "actual_pct": {
+        "name": "Isthelligkeit"
+      },
+      "reason": {
+        "name": "Entscheidungsgrund"
+      },
+      "error_text": {
+        "name": "Fehlertext"
+      },
+      "manual_until": {
+        "name": "Hand-Rückkehr frühestens"
+      },
+      "force_until": {
+        "name": "Auto EIN bis"
+      },
+      "last_confirmed": {
+        "name": "Letzte Aktorbestätigung"
+      },
+      "last_command": {
+        "name": "Letzter Aktorbefehl"
+      },
+      "attempts": {
+        "name": "Aktorversuche"
+      }
+    },
+    "binary_sensor": {
+      "occupied": {
+        "name": "Effektive Präsenz"
+      },
+      "dark": {
+        "name": "Dunkelheit"
+      },
+      "presence_request": {
+        "name": "Präsenzanforderung"
+      },
+      "automation_lock": {
+        "name": "Automatiksperre"
+      },
+      "blocked": {
+        "name": "Auto-AUS-Sperre"
+      },
+      "force": {
+        "name": "Auto-EIN-Anforderung"
+      },
+      "error": {
+        "name": "Bausteinfehler"
+      },
+      "actor_available": {
+        "name": "Aktor verfügbar"
+      }
+    }
+  },
+  "selector": {
+    "input_type": {
+      "options": {
+        "switch": "Schalter (rastend)",
+        "button": "Taster (Ereignisse)"
+      }
+    },
+    "automation_type": {
+      "options": {
+        "presence": "Präsenz",
+        "door": "Türkontakt"
+      }
+    }
+  }
+}

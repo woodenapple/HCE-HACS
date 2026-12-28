@@ -1,0 +1,260 @@
+{
+  "title": "Holzapfel Control Engine (HCE)",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add HCE module",
+        "menu_options": {
+          "light": "Light module"
+        },
+        "menu_option_descriptions": {
+          "light": "Presence, brightness and manual lighting control."
+        }
+      },
+      "reconfigure": {
+        "title": "Change channel wiring",
+        "description": "Select the input entities and physical light actuator. The channel starts in diagnostic mode; actuator takeover stays off until explicitly enabled.",
+        "data": {
+          "name": "Channel name",
+          "actuator": "Light actuator (dimmer or on/off)",
+          "presence": "Presence sensor",
+          "lux": "Illuminance sensor (lx)",
+          "home_mode": "Home mode",
+          "switch_input": "Switch input (on/off, optional)",
+          "person_count": "Person count (optional)",
+          "automation_lock": "Automation lock (optional)",
+          "external_auto": "External automatic request (optional)",
+          "input_type": "Input type",
+          "button_input": "Button event entity",
+          "automation_type": "Automation type",
+          "door": "Door contact (on = open)"
+        },
+        "data_description": {
+          "input_type": "Only the selected input type is evaluated.",
+          "button_input": "Required in button mode; single, double and long press.",
+          "automation_type": "Presence requires presence, lux and home mode. For door mode select only actuator, contact and optional switch. Clear other inputs."
+        }
+      },
+      "light": {
+        "title": "Set up light module",
+        "description": "Select the input entities and physical light actuator. The channel starts in diagnostic mode; actuator takeover stays off until explicitly enabled.",
+        "data": {
+          "name": "Channel name",
+          "actuator": "Light actuator (dimmer or on/off)",
+          "presence": "Presence sensor",
+          "lux": "Illuminance sensor (lx)",
+          "home_mode": "Home mode",
+          "switch_input": "Switch input (on/off, optional)",
+          "person_count": "Person count (optional)",
+          "automation_lock": "Automation lock (optional)",
+          "external_auto": "External automatic request (optional)",
+          "input_type": "Input type",
+          "button_input": "Button event entity",
+          "automation_type": "Automation type",
+          "door": "Door contact (on = open)"
+        },
+        "data_description": {
+          "input_type": "Only the selected input type is evaluated.",
+          "button_input": "Required in button mode; single, double and long press.",
+          "automation_type": "Presence requires presence, lux and home mode. For door mode select only actuator, contact and optional switch. Clear other inputs."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a channel name.",
+      "invalid_entity": "Choose an existing entity of the requested type.",
+      "virtual_actuator": "An HCE virtual light cannot be used as an actuator.",
+      "unknown_actuator": "Cannot detect actuator type. Check availability and supported light modes.",
+      "takeover_storage_failed": "Could not persist disabled takeover. Wiring was not changed.",
+      "channel_not_loaded": "Load the existing channel before changing its wiring.",
+      "invalid_input_type": "Select switch or button.",
+      "button_input_required": "Select an event entity for button mode.",
+      "door_wiring": "Check automation type. Door mode requires switch mode, a door contact and optionally a separate switch. Clear other inputs."
+    },
+    "abort": {
+      "already_configured": "This actuator already has a light channel.",
+      "reconfigure_successful": "Channel wiring updated. Takeover remains off.",
+      "unsupported_module": "This module type is not supported in this version."
+    }
+  },
+  "entity": {
+    "number": {
+      "lux_threshold": {
+        "name": "Lux threshold"
+      },
+      "lux_hysteresis": {
+        "name": "Lux hysteresis"
+      },
+      "double_window": {
+        "name": "Double-switch window"
+      },
+      "lux_window": {
+        "name": "Lux grace period"
+      },
+      "reentry_window": {
+        "name": "Reentry window"
+      },
+      "manual_timeout": {
+        "name": "Manual return delay"
+      },
+      "auto_force_max": {
+        "name": "Maximum forced on time"
+      },
+      "film_pct": {
+        "name": "Film brightness"
+      },
+      "essen_pct": {
+        "name": "Dining brightness"
+      },
+      "manual_on_pct": {
+        "name": "Manual on brightness"
+      },
+      "brightness_normal": {
+        "name": "Brightness Normal"
+      },
+      "brightness_ambient": {
+        "name": "Brightness Ambient"
+      },
+      "brightness_nacht": {
+        "name": "Brightness Night"
+      },
+      "brightness_reinigen": {
+        "name": "Brightness Cleaning"
+      },
+      "brightness_party": {
+        "name": "Brightness Party"
+      },
+      "brightness_scharf": {
+        "name": "Brightness Armed"
+      },
+      "brightness_urlaub": {
+        "name": "Brightness Vacation"
+      },
+      "door_timeout": {
+        "name": "Door opening duration"
+      },
+      "door_manual_timeout": {
+        "name": "Manual on duration"
+      }
+    },
+    "select": {
+      "scene": {
+        "name": "Scene"
+      },
+      "presence_behavior": {
+        "name": "Presence behavior",
+        "state": {
+          "full": "Fully automatic",
+          "semi": "Semi-automatic",
+          "disabled": "Disabled"
+        }
+      },
+      "mode": {
+        "name": "Operating mode"
+      },
+      "gesture_single": {
+        "name": "Button single press"
+      },
+      "gesture_double": {
+        "name": "Button double press"
+      },
+      "gesture_long": {
+        "name": "Button long press"
+      }
+    },
+    "switch": {
+      "takeover": {
+        "name": "Actuator takeover"
+      },
+      "enable": {
+        "name": "Controller enabled"
+      },
+      "end_manual_on_absence": {
+        "name": "End manual mode on absence"
+      },
+      "ignore_presence": {
+        "name": "Ignore presence"
+      },
+      "disable_periphery": {
+        "name": "Disable peripheral commands"
+      }
+    },
+    "button": {
+      "auto_on": {
+        "name": "Automatic on"
+      },
+      "auto_off": {
+        "name": "Automatic off"
+      }
+    },
+    "sensor": {
+      "desired_pct": {
+        "name": "Target brightness"
+      },
+      "actual_pct": {
+        "name": "Actual brightness"
+      },
+      "reason": {
+        "name": "Decision reason"
+      },
+      "error_text": {
+        "name": "Error details"
+      },
+      "manual_until": {
+        "name": "Manual return earliest"
+      },
+      "force_until": {
+        "name": "Forced on until"
+      },
+      "last_confirmed": {
+        "name": "Last confirmation"
+      },
+      "last_command": {
+        "name": "Last command"
+      },
+      "attempts": {
+        "name": "Output attempts"
+      }
+    },
+    "binary_sensor": {
+      "occupied": {
+        "name": "Effective presence"
+      },
+      "dark": {
+        "name": "Darkness"
+      },
+      "presence_request": {
+        "name": "Presence request"
+      },
+      "automation_lock": {
+        "name": "Automation lock"
+      },
+      "blocked": {
+        "name": "Automatic off lock"
+      },
+      "force": {
+        "name": "Forced on"
+      },
+      "error": {
+        "name": "Controller error"
+      },
+      "actor_available": {
+        "name": "Actuator available"
+      }
+    }
+  },
+  "selector": {
+    "input_type": {
+      "options": {
+        "switch": "Maintained switch",
+        "button": "Momentary button (events)"
+      }
+    },
+    "automation_type": {
+      "options": {
+        "presence": "Presence",
+        "door": "Door contact"
+      }
+    }
+  }
+}
