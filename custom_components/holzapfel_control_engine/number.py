@@ -15,6 +15,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class ChannelNumber(ChannelEntity, NumberEntity):
+    _hce_platform = "number"
     _attr_entity_category = EntityCategory.CONFIG
     _attr_mode = NumberMode.BOX
 

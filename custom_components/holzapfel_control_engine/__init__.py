@@ -19,6 +19,12 @@ def _module(entry):
     raise ValueError(f"Unsupported HCE module: {kind}")
 
 
+async def async_setup(hass, config):
+    from .migration import async_register_migration
+    async_register_migration(hass)
+    return True
+
+
 async def async_setup_entry(hass, entry):
     from homeassistant.exceptions import ConfigEntryError
 

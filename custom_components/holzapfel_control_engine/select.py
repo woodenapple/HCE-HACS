@@ -18,6 +18,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class ChannelMode(ChannelEntity, SelectEntity):
+    _hce_platform = "select"
     _attr_options = [mode.value for mode in Mode]
 
     @property
@@ -31,6 +32,7 @@ class ChannelMode(ChannelEntity, SelectEntity):
 
 
 class ChannelScene(ChannelEntity, SelectEntity):
+    _hce_platform = "select"
     _attr_options = ["Auto", Scene.FILM.value, Scene.ESSEN.value]
 
     @property
@@ -44,6 +46,7 @@ class ChannelScene(ChannelEntity, SelectEntity):
 
 
 class ChannelPresence(ChannelEntity, SelectEntity):
+    _hce_platform = "select"
     _attr_entity_category = EntityCategory.CONFIG
     _attr_options = ["full", "semi", "disabled"]
 
@@ -59,6 +62,7 @@ class ChannelPresence(ChannelEntity, SelectEntity):
 
 
 class ChannelGesture(ChannelEntity, SelectEntity):
+    _hce_platform = "select"
     _attr_entity_category = EntityCategory.CONFIG
     _attr_options = [action.value for action in GestureAction]
 

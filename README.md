@@ -21,7 +21,7 @@ HCE is a local, event-driven building automation integration for Home Assistant,
 
 Minimum Home Assistant Core version: **2026.12.3**. Older versions are not currently verified. HACS must already be installed ([HACS documentation](https://www.hacs.xyz/)).
 
-Until HCE is in the default catalog:
+Install HCE as a custom repository (no default-catalog listing is required):
 
 1. In Home Assistant, open **HACS → ⋮ → Custom repositories**.
 2. Enter `https://github.com/woodenapple/HCE-HACS` and select **Integration**.
@@ -54,6 +54,29 @@ For presence control, create a home-mode input with the desired supported profil
 4. Enable takeover only when the intended behaviour and feedback have been verified. Reconfiguring bindings closes takeover and requires renewed commissioning.
 
 The virtual HCE light is the normal dashboard control. The device entities also expose parameter values, operating mode, calculated output, actual feedback and diagnostics. HCE is not designed as a certified safety controller and must not be used for safety-critical loads.
+
+## Entity names and actuator visibility
+
+New channels use the prefix `hce_`, for example `light.hce_buero` and `switch.hce_buero_aktoruebernahme` in German. Existing entity IDs are preserved during a regular update. HCE device names start with `HCE –`.
+
+To explicitly migrate existing HCE entity IDs, back up Home Assistant and inspect all dashboard, automation and script references. In Developer Tools → Actions, run as administrator:
+
+~~~yaml
+action: holzapfel_control_engine.migrate_entity_ids
+data: {}
+~~~
+
+Review the returned changes and conflicts. Only when ready, run the same action with the returned confirmation value:
+
+~~~yaml
+action: holzapfel_control_engine.migrate_entity_ids
+data:
+  confirmation: "COPY_THE_PREVIEW_VALUE_HERE"
+~~~
+
+Entity unique IDs and entry IDs are retained. Update and verify references to the previous entity IDs; HCE does not rewrite user dashboards or automations. History may appear under the old entity ID. If the preview reports conflicts, resolve them and preview again.
+
+With actuator takeover enabled, HCE hides its original physical actuator in the HA entity registry, without disabling it or changing hardware configuration. It remains available for feedback and commands. Existing manually configured dashboard cards can still reference it. Turning takeover off, reconfiguring or removing the module restores visibility only if HCE was responsible for hiding it. A manually hidden or manually unhidden entity is respected. Before downgrading to 0.9.1 or earlier, release takeover to restore visibility, review the fallback controller and preserve the backup.
 
 ## Updates and rollback
 

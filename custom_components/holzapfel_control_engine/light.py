@@ -11,6 +11,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class ChannelLight(ChannelEntity, LightEntity):
+    _hce_platform = "light"
     _attr_supported_color_modes = {ColorMode.BRIGHTNESS}
     _attr_color_mode = ColorMode.BRIGHTNESS
     _attr_name = None

@@ -11,7 +11,9 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
 
 from .configuration import SCHEMA_VERSION, config_from_options
+from .naming import device_name, entity_object_id
 from .runtime import DOMAIN
+from .visibility import ActorVisibility
 
 
 PLATFORMS = [Platform.LIGHT, Platform.NUMBER, Platform.SELECT, Platform.SWITCH,
@@ -19,11 +21,19 @@ PLATFORMS = [Platform.LIGHT, Platform.NUMBER, Platform.SELECT, Platform.SWITCH,
 
 
 class ChannelManager:
-    def __init__(self, hass, entry, runtime):
+    def __init__(self, hass, entry, runtime, translations=None):
         self.hass = hass
         self.entry = entry
         self.runtime = runtime
+        self.translations = translations or {}
+        self.visibility = ActorVisibility(hass, entry.entry_id)
         self._options_lock = asyncio.Lock()
+
+    async def async_set_takeover(self, enabled):
+        try:
+            await self.runtime.async_set_takeover(enabled)
+        finally:
+            await self.visibility.async_sync(self.runtime.bindings.actuator, self.runtime.takeover)
 
     async def async_set_option(self, key, value):
         async with self._options_lock:
@@ -51,8 +61,9 @@ class ChannelEntity(Entity):
         self.key = key
         self._attr_unique_id = f"{manager.entry.entry_id}_{key}"
         self._attr_translation_key = key
+        self.entity_id = f"{self._hce_platform}.{entity_object_id(manager.entry.title, self._hce_platform, key, manager.translations)}"
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, manager.entry.entry_id)},
-                                            name=manager.entry.title, manufacturer="Holzapfel", model="HCE Light Module")
+                                            name=device_name(manager.entry.title), manufacturer="Holzapfel", model="HCE Light Module")
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()

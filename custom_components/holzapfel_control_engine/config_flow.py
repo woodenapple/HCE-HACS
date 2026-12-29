@@ -83,7 +83,7 @@ class HCEConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     errors["base"] = "channel_not_loaded"
                 else:
                     try:
-                        await runtime_data.runtime.async_set_takeover(False)
+                        await runtime_data.async_set_takeover(False)
                     except (RuntimeError, ValueError):
                         errors["base"] = "takeover_storage_failed"
                     else:

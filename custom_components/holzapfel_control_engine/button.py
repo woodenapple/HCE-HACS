@@ -11,6 +11,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class ChannelButton(ChannelEntity, ButtonEntity):
+    _hce_platform = "button"
     async def async_press(self):
         kind = CommandKind.AUTO_ON if self.key == "auto_on" else CommandKind.AUTO_OFF
         await self.runtime.async_command(Command(kind))

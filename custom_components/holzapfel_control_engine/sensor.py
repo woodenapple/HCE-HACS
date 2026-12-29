@@ -30,6 +30,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class ChannelSensor(ChannelEntity, SensorEntity):
+    _hce_platform = "sensor"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, manager, key):

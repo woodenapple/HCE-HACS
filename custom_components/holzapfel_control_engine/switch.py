@@ -14,6 +14,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 
 class ChannelSwitch(ChannelEntity, SwitchEntity):
+    _hce_platform = "switch"
     _attr_entity_category = EntityCategory.CONFIG
 
     @property
@@ -23,7 +24,7 @@ class ChannelSwitch(ChannelEntity, SwitchEntity):
     async def _set(self, enabled):
         if self.key == "takeover":
             try:
-                await self.runtime.async_set_takeover(enabled)
+                await self.manager.async_set_takeover(enabled)
             except (RuntimeError, ValueError) as exc:
                 raise HomeAssistantError(str(exc)) from exc
         else:
