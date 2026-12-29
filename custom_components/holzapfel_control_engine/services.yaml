@@ -1,0 +1,10 @@
+migrate_entity_ids:
+  name: Migrate HCE entity IDs
+  description: Preview entity ID changes and apply a reviewed preview using its confirmation.
+  fields:
+    confirmation:
+      name: Preview confirmation
+      description: Leave blank to preview. Paste the returned confirmation to apply.
+      required: false
+      selector:
+        text:

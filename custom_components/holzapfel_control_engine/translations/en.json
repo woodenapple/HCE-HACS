@@ -256,5 +256,17 @@
         "door": "Door contact"
       }
     }
+  },
+  "services": {
+    "migrate_entity_ids": {
+      "name": "Migrate HCE entity IDs",
+      "description": "Preview entity ID changes. Apply only with the confirmation from a reviewed, conflict-free preview. Check dashboard, automation and script references first.",
+      "fields": {
+        "confirmation": {
+          "name": "Preview confirmation",
+          "description": "Leave blank for a preview. Paste the returned confirmation to apply the exact preview."
+        }
+      }
+    }
   }
 }

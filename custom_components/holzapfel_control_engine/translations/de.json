@@ -256,5 +256,17 @@
         "door": "Türkontakt"
       }
     }
+  },
+  "services": {
+    "migrate_entity_ids": {
+      "name": "HCE-Entitäts-IDs migrieren",
+      "description": "Änderungen der Entitäts-IDs zunächst als Vorschau ausgeben. Nur nach Prüfung der konfliktfreien Vorschau bestätigen. Dashboard-, Automations- und Skriptverweise vorher prüfen.",
+      "fields": {
+        "confirmation": {
+          "name": "Vorschau-Bestätigung",
+          "description": "Für die Vorschau leer lassen. Den zurückgegebenen Bestätigungswert zum Anwenden der geprüften Vorschau einfügen."
+        }
+      }
+    }
   }
 }
