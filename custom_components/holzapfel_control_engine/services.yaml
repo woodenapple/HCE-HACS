@@ -8,3 +8,9 @@ migrate_entity_ids:
       required: false
       selector:
         text:
+    channels:
+      name: Room and instance mapping
+      description: Optional mapping keyed by channel ID from the preview. Repeat it with confirmation.
+      required: false
+      selector:
+        object:

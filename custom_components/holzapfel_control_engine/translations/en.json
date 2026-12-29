@@ -15,7 +15,8 @@
         "title": "Change channel wiring",
         "description": "Select the input entities and physical light actuator. The channel starts in diagnostic mode; actuator takeover stays off until explicitly enabled.",
         "data": {
-          "name": "Channel name",
+          "room": "Room or functional area",
+          "instance": "Instance name (optional)",
           "actuator": "Light actuator (dimmer or on/off)",
           "presence": "Presence sensor",
           "lux": "Illuminance sensor (lx)",
@@ -32,14 +33,17 @@
         "data_description": {
           "input_type": "Only the selected input type is evaluated.",
           "button_input": "Required in button mode; single, double and long press.",
-          "automation_type": "Presence requires presence, lux and home mode. For door mode select only actuator, contact and optional switch. Clear other inputs."
+          "automation_type": "Presence requires presence, lux and home mode. For door mode select only actuator, contact and optional switch. Clear other inputs.",
+          "room": "A stable room label, such as Living room. Independent of the Home Assistant area assignment.",
+          "instance": "For multiple light channels, use e.g. Left, Centre, Right, Ceiling or Mirror. Leave empty for a single channel."
         }
       },
       "light": {
         "title": "Set up light module",
         "description": "Select the input entities and physical light actuator. The channel starts in diagnostic mode; actuator takeover stays off until explicitly enabled.",
         "data": {
-          "name": "Channel name",
+          "room": "Room or functional area",
+          "instance": "Instance name (optional)",
           "actuator": "Light actuator (dimmer or on/off)",
           "presence": "Presence sensor",
           "lux": "Illuminance sensor (lx)",
@@ -56,12 +60,13 @@
         "data_description": {
           "input_type": "Only the selected input type is evaluated.",
           "button_input": "Required in button mode; single, double and long press.",
-          "automation_type": "Presence requires presence, lux and home mode. For door mode select only actuator, contact and optional switch. Clear other inputs."
+          "automation_type": "Presence requires presence, lux and home mode. For door mode select only actuator, contact and optional switch. Clear other inputs.",
+          "room": "A stable room label, such as Living room. Independent of the Home Assistant area assignment.",
+          "instance": "For multiple light channels, use e.g. Left, Centre, Right, Ceiling or Mirror. Leave empty for a single channel."
         }
       }
     },
     "error": {
-      "invalid_name": "Enter a channel name.",
       "invalid_entity": "Choose an existing entity of the requested type.",
       "virtual_actuator": "An HCE virtual light cannot be used as an actuator.",
       "unknown_actuator": "Cannot detect actuator type. Check availability and supported light modes.",
@@ -69,7 +74,10 @@
       "channel_not_loaded": "Load the existing channel before changing its wiring.",
       "invalid_input_type": "Select switch or button.",
       "button_input_required": "Select an event entity for button mode.",
-      "door_wiring": "Check automation type. Door mode requires switch mode, a door contact and optionally a separate switch. Clear other inputs."
+      "door_wiring": "Check automation type. Door mode requires switch mode, a door contact and optionally a separate switch. Clear other inputs.",
+      "invalid_room": "Enter a valid room name (max. 64 characters after normalization).",
+      "invalid_instance": "Enter a valid instance name (max. 40 characters after normalization), or leave blank.",
+      "duplicate_identity": "This room, module type and instance are already in use. Choose a distinct instance name."
     },
     "abort": {
       "already_configured": "This actuator already has a light channel.",
@@ -265,6 +273,10 @@
         "confirmation": {
           "name": "Preview confirmation",
           "description": "Leave blank for a preview. Paste the returned confirmation to apply the exact preview."
+        },
+        "channels": {
+          "name": "Room and instance mapping",
+          "description": "Optional mapping keyed by channel ID from the preview. Specify room and optionally instance for each channel. Repeat the same mapping when confirming."
         }
       }
     }

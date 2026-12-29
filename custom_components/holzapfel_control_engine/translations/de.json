@@ -15,7 +15,8 @@
         "title": "Kanalzuordnung ändern",
         "description": "Eingänge und physischen Lichtaktor auswählen. Der Kanal startet im Diagnosebetrieb; die Aktorübernahme bleibt aus, bis sie ausdrücklich aktiviert wird.",
         "data": {
-          "name": "Kanalname",
+          "room": "Raum / Funktionsbereich",
+          "instance": "Instanzbezeichnung (optional)",
           "actuator": "Lichtaktor (Dimmer oder Ein/Aus)",
           "presence": "Präsenzsensor",
           "lux": "Beleuchtungsstärke (lx)",
@@ -32,14 +33,17 @@
         "data_description": {
           "input_type": "Nur der ausgewählte Eingangstyp wird ausgewertet.",
           "button_input": "Im Tastermodus erforderlich; Einzel-, Doppel- und Langdruck.",
-          "automation_type": "Präsenz benötigt Präsenzsensor, Lux und Hausmodus. Für Türkontakt nur Lichtaktor, Türkontakt und optional Schalter wählen. Andere Eingänge leeren."
+          "automation_type": "Präsenz benötigt Präsenzsensor, Lux und Hausmodus. Für Türkontakt nur Lichtaktor, Türkontakt und optional Schalter wählen. Andere Eingänge leeren.",
+          "room": "Eigenständiger Name für den Raum, z. B. Wohnzimmer. Die Entitäts-ID bleibt unabhängig von der HA-Raumzuordnung.",
+          "instance": "Bei mehreren Lichtkanälen z. B. Links, Mitte, Rechts, Decke oder Spiegel. Bei einem einzigen Kanal leer lassen."
         }
       },
       "light": {
         "title": "Lichtmodul einrichten",
         "description": "Eingänge und physischen Lichtaktor auswählen. Der Kanal startet im Diagnosebetrieb; die Aktorübernahme bleibt aus, bis sie ausdrücklich aktiviert wird.",
         "data": {
-          "name": "Kanalname",
+          "room": "Raum / Funktionsbereich",
+          "instance": "Instanzbezeichnung (optional)",
           "actuator": "Lichtaktor (Dimmer oder Ein/Aus)",
           "presence": "Präsenzsensor",
           "lux": "Beleuchtungsstärke (lx)",
@@ -56,12 +60,13 @@
         "data_description": {
           "input_type": "Nur der ausgewählte Eingangstyp wird ausgewertet.",
           "button_input": "Im Tastermodus erforderlich; Einzel-, Doppel- und Langdruck.",
-          "automation_type": "Präsenz benötigt Präsenzsensor, Lux und Hausmodus. Für Türkontakt nur Lichtaktor, Türkontakt und optional Schalter wählen. Andere Eingänge leeren."
+          "automation_type": "Präsenz benötigt Präsenzsensor, Lux und Hausmodus. Für Türkontakt nur Lichtaktor, Türkontakt und optional Schalter wählen. Andere Eingänge leeren.",
+          "room": "Eigenständiger Name für den Raum, z. B. Wohnzimmer. Die Entitäts-ID bleibt unabhängig von der HA-Raumzuordnung.",
+          "instance": "Bei mehreren Lichtkanälen z. B. Links, Mitte, Rechts, Decke oder Spiegel. Bei einem einzigen Kanal leer lassen."
         }
       }
     },
     "error": {
-      "invalid_name": "Kanalnamen eingeben.",
       "invalid_entity": "Passende vorhandene Entität auswählen.",
       "virtual_actuator": "Ein virtuelles HCE-Licht darf kein Aktor sein.",
       "unknown_actuator": "Der Aktortyp ist nicht erkennbar. Verfügbarkeit und Lichtfunktionen prüfen.",
@@ -69,7 +74,10 @@
       "channel_not_loaded": "Vor Änderung der Zuordnung den bestehenden Kanal laden.",
       "invalid_input_type": "Schalter oder Taster auswählen.",
       "button_input_required": "Im Tastermodus eine Ereignisentität auswählen.",
-      "door_wiring": "Automatikart prüfen. Im Türbetrieb Schaltermodus wählen und nur Türkontakt sowie optional einen separaten Schalter anschließen."
+      "door_wiring": "Automatikart prüfen. Im Türbetrieb Schaltermodus wählen und nur Türkontakt sowie optional einen separaten Schalter anschließen.",
+      "invalid_room": "Raum mit einem gültigen Namen eingeben (max. 64 Zeichen nach Normalisierung).",
+      "invalid_instance": "Instanz mit einem gültigen Namen eingeben (max. 40 Zeichen nach Normalisierung) oder leer lassen.",
+      "duplicate_identity": "Dieser Raum, Bausteintyp und diese Instanz sind bereits vergeben. Eine eindeutige Instanzbezeichnung wählen."
     },
     "abort": {
       "already_configured": "Dieser Aktor besitzt bereits einen Lichtkanal.",
@@ -265,6 +273,10 @@
         "confirmation": {
           "name": "Vorschau-Bestätigung",
           "description": "Für die Vorschau leer lassen. Den zurückgegebenen Bestätigungswert zum Anwenden der geprüften Vorschau einfügen."
+        },
+        "channels": {
+          "name": "Raum- und Instanzzuordnung",
+          "description": "Optional: Zuordnung nach Kanal-ID aus der Vorschau. Je Kanal room und optional instance angeben. Bei Bestätigung dieselbe Zuordnung erneut mitsenden."
         }
       }
     }

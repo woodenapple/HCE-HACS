@@ -11,7 +11,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
 
 from .configuration import SCHEMA_VERSION, config_from_options
-from .naming import device_name, entity_object_id
+from .naming import device_name, entity_object_id, identity_from_entry
 from .runtime import DOMAIN
 from .visibility import ActorVisibility
 
@@ -61,9 +61,10 @@ class ChannelEntity(Entity):
         self.key = key
         self._attr_unique_id = f"{manager.entry.entry_id}_{key}"
         self._attr_translation_key = key
-        self.entity_id = f"{self._hce_platform}.{entity_object_id(manager.entry.title, self._hce_platform, key, manager.translations)}"
+        identity = identity_from_entry(manager.entry.data, manager.entry.title)
+        self.entity_id = f"{self._hce_platform}.{entity_object_id(identity, self._hce_platform, key, manager.translations)}"
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, manager.entry.entry_id)},
-                                            name=device_name(manager.entry.title), manufacturer="Holzapfel", model="HCE Light Module")
+                                            name=device_name(identity), manufacturer="Holzapfel", model="HCE Light Module")
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()

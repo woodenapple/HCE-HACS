@@ -33,7 +33,7 @@ Install only stable releases. Do not mix HACS and manual file updates on the sam
 
 ## Configure a light channel
 
-Every physical light actuator needs its own module. Choose a unique channel name and the desired control type. Example configuration (fictional entities; replace them with your own):
+Every physical light actuator needs its own module. Choose a stable room label, an optional distinct instance label for multiple channels in that room, and the desired control type. Example configuration (fictional entities; replace them with your own):
 
 | Input | Presence control | Door control |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ The virtual HCE light is the normal dashboard control. The device entities also 
 
 ## Entity names and actuator visibility
 
-New channels use the prefix `hce_`, for example `light.hce_buero` and `switch.hce_buero_aktoruebernahme` in German. Existing entity IDs are preserved during a regular update. HCE device names start with `HCE –`.
+New channels use `hce_<room>_<module_type>[_<instance>][_<function>]`, for example `light.hce_buero_licht`, `switch.hce_buero_licht_aktoruebernahme`, and `light.hce_wohnzimmer_licht_links` in German. Every module type has a stable token; only light control is available now. Distinct instances avoid collisions when multiple channels share a room. Existing entity IDs (including 0.9.2 IDs) are preserved during a regular update. Room labels are independent of HA area assignments. HCE device names start with `HCE –`.
 
 To explicitly migrate existing HCE entity IDs, back up Home Assistant and inspect all dashboard, automation and script references. In Developer Tools → Actions, run as administrator:
 
@@ -66,7 +66,18 @@ action: holzapfel_control_engine.migrate_entity_ids
 data: {}
 ~~~
 
-Review the returned changes and conflicts. Only when ready, run the same action with the returned confirmation value:
+Review the returned channels, changes and conflicts. Legacy channel titles are used as single room labels by default; they are not split automatically. If appropriate, preview again with a custom room and instance mapping keyed by the channel ID returned by the first preview:
+
+~~~yaml
+action: holzapfel_control_engine.migrate_entity_ids
+data:
+  channels:
+    CHANNEL_ID_FROM_PREVIEW:
+      room: Wohnzimmer
+      instance: Links
+~~~
+
+Only when ready, run the action with the returned confirmation value and repeat exactly the same `channels` mapping if used:
 
 ~~~yaml
 action: holzapfel_control_engine.migrate_entity_ids
@@ -74,7 +85,7 @@ data:
   confirmation: "COPY_THE_PREVIEW_VALUE_HERE"
 ~~~
 
-Entity unique IDs and entry IDs are retained. Update and verify references to the previous entity IDs; HCE does not rewrite user dashboards or automations. History may appear under the old entity ID. If the preview reports conflicts, resolve them and preview again.
+Entity unique IDs, entry IDs, parameters and actuator takeover are retained. The channel name fields and device name are updated without recreating the channel. Update and verify references to the previous entity IDs; HCE does not rewrite user dashboards or automations. History may appear under the old entity ID. If the preview reports conflicts, resolve them and preview again.
 
 With actuator takeover enabled, HCE hides its original physical actuator in the HA entity registry, without disabling it or changing hardware configuration. It remains available for feedback and commands. Existing manually configured dashboard cards can still reference it. Turning takeover off, reconfiguring or removing the module restores visibility only if HCE was responsible for hiding it. A manually hidden or manually unhidden entity is respected. Before downgrading to 0.9.1 or earlier, release takeover to restore visibility, review the fallback controller and preserve the backup.
 
@@ -93,7 +104,7 @@ Die Holzapfel Control Engine ist eine ereignisgesteuerte Gebäudeautomatisierung
 
 **Installation:** HACS → Drei-Punkte-Menü → Benutzerdefinierte Repositories → `https://github.com/woodenapple/HCE-HACS` als **Integration** hinzufügen. Stabiles Release herunterladen, Sicherung und Konfigurationsprüfung durchführen und HA im Wartungsfenster neu starten. Anschließend unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach HCE suchen.
 
-**Einrichtung:** Lichtmodul wählen, eindeutigen Namen vergeben und einen Lichtaktor (`light` oder `switch`) verbinden. Für Präsenzsteuerung Präsenz, Lux und Hausmodus zuordnen; alternativ Türkontaktsteuerung mit separaten Zeitparametern nutzen. Schalter bzw. Taster bei Bedarf zuordnen. Am HCE-Gerät Profile, Betriebsart, Zeiten und Diagnose prüfen.
+**Einrichtung:** Lichtmodul wählen, Raum und bei mehreren Kanälen eine eindeutige Instanzbezeichnung vergeben und einen Lichtaktor (`light` oder `switch`) verbinden. Für Präsenzsteuerung Präsenz, Lux und Hausmodus zuordnen; alternativ Türkontaktsteuerung mit separaten Zeitparametern nutzen. Schalter bzw. Taster bei Bedarf zuordnen. Am HCE-Gerät Profile, Betriebsart, Zeiten und Diagnose prüfen.
 
 **Aktorübernahme aus lassen**, bis Sollwert, Istwert und Verhalten geprüft, konkurrierende Steuerungen ausgeschlossen und der Rückfallweg festgelegt sind. Die Steuerfreigabe erlaubt die Berechnung, die getrennte Aktorübernahme erlaubt die tatsächliche Ausgabe. Bei Rekonfiguration wird letztere wieder gesperrt.
 
